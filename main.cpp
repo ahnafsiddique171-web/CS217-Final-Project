@@ -13,34 +13,34 @@ void clearInput()
     cin.ignore(1000, '\n');
 }
 
-void logPackage(ofstream& outFile, Package* objPtr) //Helper function: writes the details of a single package object into a .txt file.
+void logPackage(ofstream& outputFile, Package* objPtr) //Helper function: writes the details of a single package object into a .txt file.
 {
-    outFile << "\nPackage Type: " << objPtr->getPckgType() << endl;
+    outputFile << "\nPackage Type: " << objPtr->getPckgType() << endl;
 
-    outFile << "\nSender Name: " << objPtr->getSndrName() << endl;
-    outFile << "Sender Address: " << objPtr->getSndrAddress() << endl;
-    outFile << "Sender City: " << objPtr->getSndrCity() << endl;
-    outFile << "Sender ZIP: " << objPtr->getSndrZip() << endl;
+    outputFile << "\nSender Name: " << objPtr->getSndrName() << endl;
+    outputFile << "Sender Address: " << objPtr->getSndrAddress() << endl;
+    outputFile << "Sender City: " << objPtr->getSndrCity() << endl;
+    outputFile << "Sender ZIP: " << objPtr->getSndrZip() << endl;
 
-    outFile << "\nRecipient Name: " << objPtr->getRecpntName() << endl;
-    outFile << "Recipient Address: " << objPtr->getRecpntAddress() << endl;
-    outFile << "Recipient City: " << objPtr->getRecpntCity() << endl;
-    outFile << "Recipient ZIP: " << objPtr->getRecpntZip() << endl;
+    outputFile << "\nRecipient Name: " << objPtr->getRecpntName() << endl;
+    outputFile << "Recipient Address: " << objPtr->getRecpntAddress() << endl;
+    outputFile << "Recipient City: " << objPtr->getRecpntCity() << endl;
+    outputFile << "Recipient ZIP: " << objPtr->getRecpntZip() << endl;
 
-    outFile << "\nWeight: " << objPtr->getWeight() << " oz" << endl;
-    outFile << "Cost Per Ounce: $" << objPtr->getcostPerOunce() << endl;
+    outputFile << "\nWeight: " << objPtr->getWeight() << " oz" << endl;
+    outputFile << "Cost Per Ounce: $" << objPtr->getcostPerOunce() << endl;
 
     if (objPtr->getPckgType() == "TwoDay")
     {
-        outFile << "Flat Fee: $" << objPtr->getExtraCost() << endl;
+        outputFile << "Flat Fee: $" << objPtr->getExtraCost() << endl;
     }
     else if (objPtr->getPckgType() == "Overnight")
     {
-        outFile << "Extra Fee Per Ounce: $" << objPtr->getExtraCost() << endl;
+        outputFile << "Extra Fee Per Ounce: $" << objPtr->getExtraCost() << endl;
     }
 
-    outFile << "\nFinal Shipping Cost: $" << objPtr->calculateCost() << endl;
-    outFile << endl;
+    outputFile << "\nFinal Shipping Cost: $" << objPtr->calculateCost() << endl;
+    outputFile << endl;
 
 }
 
